@@ -1,31 +1,18 @@
 services:
-  subtitle-web:
+  subtitle-modal-web:
     image: jzdxjk/subtitle-modal-web:v4.0.0
     container_name: subtitle-modal-web
     restart: unless-stopped
+    # NAS 有兼容的 NVIDIA GPU 且想本地跑模型时加上；没有就不要加
+    # gpus: all
     ports:
-      - "8898:8898"
+      - "9198:8898"
     volumes:
-      - ./media:/mnt/media
-      - ./output:/output
-      - ./cache:/cache
       - ./config:/config
+      - ./cache:/cache
+      # 下面三项按需添加：监控文件夹、字幕输出文件夹、STRM 文件夹
+      # - ./media:/mnt/media
+      # - ./output:/output
+      # - ./strm:/strm
     environment:
-      MODAL_TOKEN_ID: ${MODAL_TOKEN_ID}
-      MODAL_TOKEN_SECRET: ${MODAL_TOKEN_SECRET}
-      HF_TOKEN: ${HF_TOKEN:-}
-      APP_PORT: "8898"
-      DEFAULT_GPU: "T4"
-      DEFAULT_MODEL: "chickenrice"
-      REPO_BRANCH: "v1.7"
-      DEFAULT_FORMATS: "srt"
-      WATCH_DIR: "/mnt/media"
-      DEFAULT_MOVE_TARGET_DIR: ""
-
-      # 4.0 可选：预设一次性管理员首次设置令牌，完成后自动销毁。
-      # 不设置时自动生成到 /config/v4/.setup-token（权限 0600）。
-      # SUBTITLE_V4_SETUP_TOKEN: "replace-with-a-long-random-token"
-
-      # 4.0 可选：Emby STRM 直链源站与重定向源站白名单。
-      # SUBTITLE_V4_STRM_ORIGINS: "https://your-media.example.com"
-      # SUBTITLE_V4_STRM_REDIRECT_ORIGINS: "https://your-cdn.example.com"
+      - TZ=Asia/Shanghai

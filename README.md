@@ -10,21 +10,24 @@
 
 镜像：`jzdxjk/subtitle-modal-web:v4.0.0`（`latest` 当前指向同一版本）。
 
-调整 `docker-compose.yml` 中的目录挂载，确保媒体、字幕输出、缓存和配置目录
-指向 NAS 上合适的位置。配置需要的服务凭据后启动：
+调整 `docker-compose.yml` 中的目录挂载，确保配置和缓存目录指向 NAS 上合适的位置；监控文件夹、字幕输出文件夹和 STRM 文件夹按需启用。API 密钥、模型、GPU 等均在网页中配置，然后启动：
 
 ```bash
 docker compose pull
 docker compose up -d
 ```
 
-默认访问 `http://NAS_IP:8898`，进入 `/setup` 设置管理员密码。首次设置需输入一次性令牌：默认生成于 `/config/v4/.setup-token`（权限 `0600`），也可通过 `SUBTITLE_V4_SETUP_TOKEN` 预设；设置完成后自动销毁。HTTPS 反向代理下自动启用 `Secure` Cookie。
+默认访问 `http://NAS_IP:9198`，进入 `/setup` 设置管理员密码。首次设置需输入一次性令牌：默认生成于 `/config/v4/.setup-token`（权限 `0600`），也可通过环境变量 `SUBTITLE_V4_SETUP_TOKEN` 按需预设；设置完成后自动销毁。HTTPS 反向代理下自动启用 `Secure` Cookie。
 
 `./config` 保存持久化配置，其所在卷必须支持 POSIX 文件权限（`0600`/`0700`），不支持纯 SMB 或 FAT 挂载；`./cache` 建议使用 NAS 本地存储。更新镜像时再次运行上面的两个命令。
 
 ## 从 3.x 无损原地升级
 
-保持原 Compose 的 `8898` 端口以及 `/config`、`/cache`、`/output`、`/mnt/media` 或其他自定义顶层媒体挂载不变，将镜像改为 `jzdxjk/subtitle-modal-web:v4.0.0`，然后执行：
+保持原 Compose 的端口以及 `/config`、`/cache`、`/output`、`/mnt/media` 或其他自定义顶层媒体挂载不变，将镜像改为 `jzdxjk/subtitle-modal-web:v4.0.0`。公开仓模板的 `9198:8898` 端口供新部署使用，升级时不要照搬覆盖原端口。
+
+**升级前请确认原来的字幕输出文件夹映射到容器的 `/output`。** 历史任务的字幕文件如果不在容器内 `/output` 下，升级后这些任务可能只剩元数据。
+
+确认后执行：
 
 ```bash
 docker compose pull

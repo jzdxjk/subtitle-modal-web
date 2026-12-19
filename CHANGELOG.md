@@ -6,13 +6,14 @@
 
 ### 核心亮点：3.x 无损原地升级
 
-现有标准 Docker Compose 用户保持端口和卷挂载不变，无需重写 Compose。将镜像设为 `jzdxjk/subtitle-modal-web:v4.0.0` 后执行：
+现有标准 Docker Compose 用户保持原端口和卷挂载不变，无需重写 Compose。公开仓 Compose 模板供新部署使用，升级用户应保留自己的原挂载与端口，将镜像设为 `jzdxjk/subtitle-modal-web:v4.0.0` 后执行：
 
 ```bash
 docker compose pull
 docker compose up -d
 ```
 
+- 升级前确认原来的字幕输出文件夹映射到容器的 `/output`；历史任务的字幕文件如果不在容器内 `/output` 下，升级后这些任务可能只剩元数据。
 - 原 `/config` 下 3.x `config.json` 与 `jobs.sqlite3`（含 WAL）严格零写入。
 - 自动生成只读配置与数据库快照：`/config/backups/pre-v4-upgrade-*`。
 - 不整盘复制 `/cache` 与 `/output`；4.0 数据独立落盘在 `/config/v4`。
@@ -27,7 +28,7 @@ docker compose up -d
 
 - 3.x 无登录密码；4.0 新增管理员登录认证。
 - 默认监听 `0.0.0.0:8898`。首次打开网页进入 `/setup`，需输入一次性首次设置令牌。
-- 令牌自动生成于 `/config/v4/.setup-token`，权限 `0600`；可用 `SUBTITLE_V4_SETUP_TOKEN` 预设，首次设置完成后自动销毁。
+- 令牌自动生成于 `/config/v4/.setup-token`，权限 `0600`；可用环境变量 `SUBTITLE_V4_SETUP_TOKEN` 按需预设，首次设置完成后自动销毁。
 - HTTPS 反向代理下自动启用 `Secure` Cookie。
 - 目录监控与公共池上传计划的规则保留，但总开关默认暂停；请设好密码并核对挂载和账号后手动开启。
 - 开启目录监控时自动先执行只读存量登记，不重扫、重跑历史影片。

@@ -11,7 +11,7 @@
 | `/output` | 输出 |
 | `/mnt/media` | 默认媒体目录 |
 
-多个自定义顶层媒体挂载可继续使用，例如 `/mnt/115` 与 `/strm`：
+定稿模板默认挂载 `/config` 与 `/cache`，`/mnt/media`、`/output`、`/strm` 按需启用。多个自定义顶层媒体挂载可继续使用，例如 `/mnt/115` 与 `/strm`：
 
 ```yaml
 volumes:
@@ -29,12 +29,13 @@ volumes:
 
 ## Emby STRM HTTP/HTTPS 直链
 
-4.0 支持 Emby STRM 通用 HTTP/HTTPS 直链，但必须显式配置安全白名单：
+4.0 支持 Emby STRM 通用 HTTP/HTTPS 直链，但必须显式配置安全白名单。白名单环境变量可按需自行加入 Compose 的 `environment` 列表，未加入时保持定稿模板不变：
 
 ```yaml
 environment:
-  SUBTITLE_V4_STRM_ORIGINS: "https://your-media.example.com"
-  SUBTITLE_V4_STRM_REDIRECT_ORIGINS: "https://your-cdn.example.com"
+  - TZ=Asia/Shanghai
+  - SUBTITLE_V4_STRM_ORIGINS=https://your-media.example.com
+  - SUBTITLE_V4_STRM_REDIRECT_ORIGINS=https://your-cdn.example.com
 ```
 
 - `SUBTITLE_V4_STRM_ORIGINS`：允许读取的源站。
