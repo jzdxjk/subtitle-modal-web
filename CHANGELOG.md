@@ -1,5 +1,27 @@
 # 更新日志
 
+## v4.0.4 · OTA 更新
+
+- 修复安卓从桌面打开字幕云时报 403 的问题。
+- 检查更新时可以先看更新内容；确认后可看到下载、安装和切换进度。
+- 配置 GitHub Token 后，不再被之前的匿名限流倒计时挡住。修正手机端按钮错位和版本号多一个 v 的问题。
+
+[查看 v4.0.4 OTA 发布](https://github.com/jzdxjk/subtitle-cloud-ota/releases/tag/v4.0.4)
+
+## v4.0.3 · OTA 更新
+
+- OTA 开始按设备架构选包，支持 AMD64 和 ARM64。
+- 调整安卓桌面应用的启动处理；部分设备仍可能遇到 403。
+
+[查看 v4.0.3 OTA 发布](https://github.com/jzdxjk/subtitle-cloud-ota/releases/tag/v4.0.3)
+
+## v4.0.2 · 镜像更新 + OTA 更新
+
+- 发布支持在线更新的镜像。已安装支持 OTA 的版本后，可在「设置 → 关于与更新」检查更新。
+- 首个公开 OTA 包仅提供 AMD64 版。
+
+[查看 v4.0.2 OTA 发布](https://github.com/jzdxjk/subtitle-cloud-ota/releases/tag/v4.0.2)
+
 ## v4.0.0
 
 字幕云 4.0 将服务端从 Python/FastAPI 重写为原生 Rust，并带来单文件现代化 React Web UI。SQLite schema 升级至 `0076`，继续以单容器多架构镜像交付，支持 `linux/amd64` 与 `linux/arm64`，内置 FFmpeg/ffprobe、Modal/Colab/Local GPU 托管推理运行时与内置加密公共字幕池上传密钥。
