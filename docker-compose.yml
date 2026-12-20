@@ -1,6 +1,6 @@
 services:
   subtitle-modal-web:
-    image: jzdxjk/subtitle-modal-web:v4.0.0
+    image: jzdxjk/subtitle-modal-web:latest
     container_name: subtitle-modal-web
     restart: unless-stopped
     # NAS 有兼容的 NVIDIA GPU 且想本地跑模型时加上；没有就不要加
