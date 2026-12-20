@@ -6,6 +6,13 @@
 
 本仓库提供项目介绍、Docker Compose 配置和字幕助手插件发布包。
 
+## 离线体验字幕云
+
+**[下载 HTML 离线预览](https://github.com/jzdxjk/subtitle-modal-web/releases/download/subtitle-cloud-v4-html-preview/subtitle-cloud-offline-preview.html)**
+
+下载后用浏览器打开，无需部署、登录或连接 NAS。可体验字幕云 v4.0.4 的首页、字幕日历、任务中心、推理中心和外观设置。
+预览使用示例数据，不会提交推理任务，也不是安装包或 OTA 更新。
+
 ## Docker 部署
 
 镜像：`jzdxjk/subtitle-modal-web:v4.0.0`（`latest` 当前指向同一版本）。
