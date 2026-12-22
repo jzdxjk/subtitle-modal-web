@@ -1,5 +1,11 @@
 # 更新日志
 
+## v4.0.36 · OTA 更新
+
+- 优化移动端 PWA 启动及后台恢复时背景的显示，壁纸在登录状态和任务数据读取期间保持显示，减少深色画面闪现。
+
+[v4.0.36 OTA](https://github.com/jzdxjk/subtitle-cloud-ota/releases/tag/v4.0.36)
+
 ## v4.0.35 · OTA 更新
 
 - 海报来源状态仅显示「已启用 Yori」，去掉旧名称括号备注。
